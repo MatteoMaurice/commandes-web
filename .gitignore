@@ -1,0 +1,10 @@
+# Settings and data of an installation: the Shopify secret and customers' orders. Never publish them.
+config.json*
+etat.json*
+journal*.txt
+tickets/
+# Build and test output (CommandesWeb.zip, which the shop PC downloads, IS published)
+/build/
+sortie-test/
+*.exe
+.DS_Store

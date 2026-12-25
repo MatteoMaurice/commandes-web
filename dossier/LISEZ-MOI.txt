@@ -1,0 +1,84 @@
+﻿COMMANDES WEB - impression automatique des commandes Shopify
+=============================================================
+
+Ce programme imprime tout seul, sur l'imprimante à tickets de la caisse,
+un ticket pour chaque nouvelle commande passée sur le site.
+Ensuite, il suffit de saisir la commande dans Kwisatz à partir du ticket.
+
+
+AU QUOTIDIEN
+------------
+- Rien à faire. La fenêtre noire « Commandes Web » reste réduite en bas
+  de l'écran. NE PAS LA FERMER.
+- Si elle a été fermée : double-cliquer sur « Commandes Web » sur le bureau.
+- Réimprimer un ticket (ex : plus de papier) : ouvrir la fenêtre noire,
+  puis taper, au choix :
+     reprint   pour ressortir le DERNIER ticket
+     1052      (le numéro d'une commande) pour ressortir celle-là
+  et appuyer sur Entrée.
+- Ticket d'essai : taper  test  puis Entrée.
+- Mettre à jour le programme : taper  maj  puis Entrée. Il se met à jour par
+  internet et redémarre tout seul. (Sans internet : mettre CommandesWeb.zip
+  dans Téléchargements, sans l'ouvrir, puis taper  maj .)
+- « À PRÊTER » sur le ticket : matériel à prêter au client (ex : appareil
+  à raclette), avec la quantité.
+- En bas du ticket : 3 cases à cocher (Saisie Kwisatz / Préparée / Retirée).
+- Si la commande est « PAYÉE EN LIGNE » : dans Kwisatz, encaisser avec le
+  bouton « Paiement Ligne ».
+- Si le PC était éteint, les commandes reçues pendant ce temps s'impriment
+  au redémarrage (jusqu'à 14 jours).
+- Après un redémarrage du PC, il faut ouvrir la session Windows pour que
+  le programme se relance.
+- GARDER les e-mails de commande Shopify activés : c'est le filet de
+  sécurité si le programme s'arrête sans que personne ne le remarque.
+
+
+INSTALLATION (une seule fois)
+-----------------------------
+A. Dans Shopify (sur n'importe quel ordinateur, avec le compte
+   PROPRIÉTAIRE de la boutique) :
+   1. Paramètres > Applications > Développer des applications >
+      « Build apps in Dev Dashboard ».
+   2. « Create app » > « Start from Dev Dashboard »,
+      nom : Imprimante commandes.
+   3. Créer une version : garder l'URL proposée,
+      Scopes = read_orders et read_customers, puis « Release ».
+   4. Settings > Access requests > Protected customer data access > Manage :
+      activer l'accès, cocher Name, Email et Phone, puis « Request access ».
+      OBLIGATOIRE : sans cette étape, Shopify refuse de donner les commandes
+      et rien ne s'imprime.
+   5. Ouvrir l'application : « Install app » > choisir la boutique.
+   6. Settings : c'est là que se trouvent le « Client ID » et le
+      « Client secret » à copier dans le programme.
+
+B. Sur le PC de la caisse :
+   1. Copier le dossier CommandesWeb dans C:\CommandesWeb
+      (d'abord « Extraire tout » si c'est un fichier ZIP).
+   2. Double-cliquer sur CommandesWeb.exe.
+      Si Windows affiche « Windows a protégé votre ordinateur » :
+      « Informations complémentaires » > « Exécuter quand même ».
+   3. Répondre aux questions (adresse de la boutique, Client ID,
+      Client secret, imprimante, ticket d'essai).
+      Si le dossier a été préparé sur un autre PC, seules les questions
+      sur l'imprimante restent.
+   4. Répondre « o » pour le démarrage automatique avec Windows.
+
+
+EN CAS DE PROBLÈME
+------------------
+- La fenêtre s'est fermée toute seule, ou Windows dit que CommandesWeb.exe a
+  été « déplacé » : l'antivirus l'a mis en quarantaine (fausse alerte).
+  Sécurité Windows > Protection contre les virus et menaces :
+    1. Paramètres > Exclusions > Ajouter une exclusion > Dossier >
+       C:\CommandesWeb
+    2. Historique : ligne CommandesWeb.exe > Restaurer
+- La fenêtre affiche [!] : lire le message ; le programme réessaie tout
+  seul toutes les 30 secondes. L'historique est dans journal.txt.
+- « Shopify refuse la lecture des commandes », ou plus de nom / téléphone
+  sur les tickets : étape A.4.
+- Caractères bizarres à l'impression : éteindre / rallumer l'imprimante,
+  puis relancer l'installation (Démarrer > Exécuter >
+  C:\CommandesWeb\CommandesWeb.exe -config) et répondre « n » au test.
+- Pour tout refaire : relancer avec  -config  comme ci-dessus.
+
+Polices : Barlow (SIL Open Font License, voir OFL-Barlow.txt).
